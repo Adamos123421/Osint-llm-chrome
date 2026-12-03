@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "OSINT Parcours — enquête journalistique",
+  "version": "1.1.0",
+  "description": "Mode OSINT : parcours public d'une personne en graphe sourcé. Mode photo : panneau latéral pour analyser les métadonnées d'une image avec l'IA.",
+  "permissions": ["tabs", "scripting", "storage", "unlimitedStorage", "sidePanel", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "OSINT Parcours", "default_popup": "popup.html" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}

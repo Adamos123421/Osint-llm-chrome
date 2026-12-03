@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>OSINT Parcours</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside id="side">
+  <header class="brand">
+    <span class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.4 8.2l2.4 7.4M15.6 7.4l-2.6 8.3M8.6 6.8h6.8"/></svg></span>
+    <div><b>OSINT Parcours</b><small>Parcours public, sources à l'appui</small></div>
+  </header>
+
+  <form id="form" autocomplete="off">
+    <section class="block target">
+      <label>Personne recherchée<input name="name" required placeholder="Prénom Nom"></label>
+      <label>Contexte<textarea name="context" rows="2" placeholder="métier, employeur, ville, école…"></textarea></label>
+    </section>
+
+    <section class="block">
+      <h3>Recherche</h3>
+      <div class="row">
+        <label>Profondeur<input name="depth" type="number" min="0" max="6" value="3"></label>
+        <label>Requêtes / tour<input name="queries" type="number" min="1" max="15" value="6"></label>
+      </div>
+      <div class="row">
+        <label>Moteur
+          <select name="engine">
+            <option value="google">Google</option>
+            <option value="bing">Bing</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+          </select>
+        </label>
+        <label>Pause (s)<input name="delay" type="number" min="1" max="60" step="0.5" value="4"></label>
+      </div>
+      <label class="check"><input name="fallback" type="checkbox" checked><span>Autre moteur si celui-ci bloque</span></label>
+    </section>
+
+    <section class="block">
+      <h3>IA</h3>
+      <div class="row">
+        <label>Fournisseur
+          <select name="llm">
+            <option value="openai">OpenAI</option>
+            <option value="ollama">Ollama (local)</option>
+          </select>
+        </label>
+        <label>Modèle<input name="model" placeholder="gpt-4.1-mini"></label>
+      </div>
+      <label class="only-openai">Clé OpenAI<input name="openaiKey" type="password" placeholder="sk-…" spellcheck="false"></label>
+      <label class="only-ollama">URL Ollama<input name="ollamaUrl" value="http://localhost:11434"></label>
+    </section>
+
+    <details class="block">
+      <summary>Options avancées</summary>
+      <div class="row">
+        <label>Requêtes du plan initial<input name="firstQueries" type="number" min="1" max="15" value="8"></label>
+        <label>Confiance min.<input name="minConf" type="number" min="0" max="1" step="0.05" value="0.5"></label>
+      </div>
+      <div class="row">
+        <label>Pages lues / tour<input name="fetch" type="number" min="0" max="20" value="5"></label>
+        <label>Bios de personnes<input name="peopleBios" type="number" min="0" max="30" value="8"></label>
+      </div>
+      <div class="row">
+        <label>Langue<input name="lang" value="fr"></label>
+        <label>Contexte Ollama<input name="numCtx" type="number" value="6144"></label>
+      </div>
+      <label class="check"><input name="plan" type="checkbox" checked><span>L'IA planifie les premières recherches</span></label>
+      <label class="check"><input name="pivots" type="checkbox" checked><span>Sources officielles (Légifrance, Pappers, HATVP, PDF)</span></label>
+      <label class="check"><input name="synth" type="checkbox" checked><span>Croisement des sources + biographies</span></label>
+      <label class="check"><input name="memory" type="checkbox" checked><span>Mémoire des requêtes</span></label>
+      <label class="check"><input name="refresh" type="checkbox"><span>Reposer au web les requêtes en mémoire</span></label>
+      <label class="check"><input name="showWindow" type="checkbox"><span>Montrer la fenêtre de recherche</span></label>
+    </details>
+  </form>
+
+  <section class="block history">
+    <h3>Enquêtes précédentes</h3>
+    <ul id="history"></ul>
+  </section>
+  <p class="ethics">Outil de piste, pas de preuve : recoupe chaque fait avant publication. Uniquement le parcours
+    public et professionnel, rien sur la vie privée.</p>
+
+  <div class="buttons">
+    <button type="submit" form="form" id="start"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Lancer l'enquête</button>
+    <button type="button" id="stop" disabled title="Arrêter après l'étape en cours">Arrêter</button>
+  </div>
+</aside>
+
+<main>
+  <div id="banner" hidden></div>
+  <nav>
+    <button id="toggle-side" class="icon" title="Masquer / afficher le formulaire"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></svg></button>
+    <div class="seg">
+      <button data-view="log" class="active">Journal</button>
+      <button data-view="graph">Graphe</button>
+    </div>
+    <span id="status"></span>
+    <span class="spacer"></span>
+    <span id="exports"></span>
+  </nav>
+  <section id="view-log" class="view active"><div id="log"></div></section>
+  <section id="view-graph" class="view">
+    <div id="graph-wrap">
+      <div id="gstats"></div>
+      <div id="gtoolbar"></div>
+      <svg id="net"></svg>
+    </div>
+    <aside id="panel"><div class="empty-state"><b>Aucune enquête ouverte</b><span>Lance une enquête ou choisis-en une dans la colonne de gauche.</span></div></aside>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { margin: 0; width: 290px; font: 14px/1.4 system-ui, sans-serif; color: #1f2328; background: #fbfbfa; }
+    header { padding: 12px 14px 4px; font-weight: 700; font-size: 15px; }
+    .mode { display: flex; gap: 12px; align-items: center; width: calc(100% - 20px); margin: 8px 10px; padding: 12px; text-align: left;
+      font: inherit; background: #fff; border: 1px solid #e2e2de; border-radius: 10px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .mode:hover { border-color: #2f80c9; box-shadow: 0 2px 8px rgba(47,128,201,.15); }
+    .ic { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-size: 18px; }
+    .t { font-weight: 600; } .d { font-size: 12px; color: #666; }
+    footer { font-size: 11px; color: #777; padding: 4px 14px 12px; }
+  </style>
+</head>
+<body>
+  <header>OSINT Parcours</header>
+  <button class="mode" id="osint">
+    <span class="ic" style="background:#e5484d">◎</span>
+    <span><span class="t">Mode OSINT</span><br><span class="d">Parcours public d'une personne, graphe sourcé (pleine page)</span></span>
+  </button>
+  <button class="mode" id="photo">
+    <span class="ic" style="background:#8e6bd8">▣</span>
+    <span><span class="t">Mode photo</span><br><span class="d">Panneau latéral : métadonnées d'une image, analyse avec l'IA</span></span>
+  </button>
+  <footer>Astuce : clic droit sur une image d'une page → « Analyser les métadonnées de cette image ».</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+use_default_settings: true
+
+server:
+  secret_key: "change-moi-avec-une-valeur-aleatoire"
+  limiter: false          # instance locale, pas de rate-limit interne
+  image_proxy: false
+
+search:
+  safe_search: 0
+  formats:
+    - html
+    - json                # indispensable : l'outil utilise l'API JSON

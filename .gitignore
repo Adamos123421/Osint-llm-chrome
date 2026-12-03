@@ -1,0 +1,17 @@
+# Enquêtes produites : données sur des personnes réelles, ne jamais publier
+out/
+
+# Configuration locale SearXNG (contient la secret_key) : publier settings.example.yml à la place
+searxng/settings.yml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets et fichiers locaux
+.env
+.env.*
+*.local.json
+.claude/settings.local.json

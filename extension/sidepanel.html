@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analyse photo</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">▣</span> Analyse photo</div>
+  <button id="open-osint" class="ghost" title="Ouvrir le mode OSINT en pleine page">Mode OSINT ↗</button>
+</header>
+
+<section id="pick">
+  <div id="drop">
+    <b>Glisse une image ici</b>
+    <span>depuis une page web ou ton ordinateur · Ctrl+V pour coller · ou clic droit sur une image → « Analyser les métadonnées »</span>
+    <div class="row">
+      <button id="choose">Choisir un fichier</button>
+      <button id="page-images">Images de cette page</button>
+    </div>
+    <input id="file" type="file" accept="image/*,.heic,.heif,.tif,.tiff" hidden>
+  </div>
+  <form id="url-form" class="urlrow">
+    <input id="url" type="url" placeholder="…ou colle l'adresse d'une image (https://…)">
+    <button type="submit">Analyser</button>
+  </form>
+  <div id="gallery" hidden></div>
+</section>
+
+<div id="loading" hidden>Lecture de l'image…</div>
+<div id="error" class="error" hidden></div>
+
+<section id="result" hidden>
+  <div class="preview">
+    <figure id="img-fig"><div id="img-wrap"><img id="img" alt="" draggable="false"><div id="sel" hidden></div></div><figcaption>Image</figcaption></figure>
+    <figure id="thumb-fig" hidden><img id="thumb" alt=""><figcaption>Vignette intégrée</figcaption></figure>
+  </div>
+  <div id="deep-box">
+    <button id="deep"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/></svg>Recherche approfondie</button>
+    <div class="muted" id="deep-hint">Envoie l'image à Google Lens, Bing et Yandex, lit les pages qui la publient, puis suggère les personnalités publiques que la presse nomme avec cette image et pré-remplit « Enquêter sur un nom ».</div>
+    <div id="ai-status" class="muted"></div>
+    <ul id="deep-steps" hidden></ul>
+    <div id="deep-result" hidden></div>
+  </div>
+  <div id="fileinfo" class="fileinfo"></div>
+  <div id="origin" hidden></div>
+  <div id="findings"></div>
+  <div id="cards" class="cards"></div>
+  <details id="all">
+    <summary>Toutes les métadonnées</summary>
+    <div id="table"></div>
+  </details>
+  <div class="row">
+    <button id="copy-report" class="ghost">Copier le rapport</button>
+    <button id="reset" class="ghost">Autre image</button>
+  </div>
+
+  <h3>Recherche inversée</h3>
+  <div class="muted">Retrouver où l'image a déjà été publiée : première apparition, version d'origine, contexte, lieu.</div>
+  <div class="row" id="reverse">
+    <button data-eng="lens">Google Lens</button>
+    <button data-eng="bing">Bing</button>
+    <button data-eng="yandex">Yandex</button>
+    <button data-eng="tineye">TinEye</button>
+  </div>
+  <div class="row between">
+    <button id="crop-mode" class="ghost">Sélectionner une zone</button>
+    <span id="crop-info" class="muted">Recherche sur l'image entière</span>
+  </div>
+  <div id="reverse-note" class="muted" hidden></div>
+
+</section>
+
+<section id="inquiry">
+  <h3>Enquêter sur un nom</h3>
+  <div class="muted">Tu donnes le nom (l'outil ne le devine jamais à partir d'un visage) et ta question : l'IA en tire des
+    requêtes et fait 2 tours de recherche récursive sur le parcours public et professionnel, puis répond avec ses sources.</div>
+  <form id="inq-form" autocomplete="off">
+    <input id="inq-name" required placeholder="Prénom Nom">
+    <input id="inq-context" placeholder="Contexte (métier, employeur, ville…) : évite les homonymes">
+    <textarea id="inq-q" rows="2" required placeholder="Ta question (ex. : quel est son parcours professionnel ? pour qui a-t-elle travaillé ?)"></textarea>
+    <div class="row between">
+      <span id="inq-status" class="muted"></span>
+      <span class="row" style="margin:0">
+        <button type="button" id="inq-stop" class="ghost" hidden>Arrêter</button>
+        <button type="submit" id="inq-go">Lancer (2 tours)</button>
+      </span>
+    </div>
+  </form>
+  <div id="inq-banner" hidden></div>
+  <details id="inq-log-box" hidden><summary>Journal</summary><div id="inq-log"></div></details>
+  <div id="inq-result" hidden></div>
+</section>
+
+<footer class="muted">Les métadonnées sont des indices, pas des preuves : elles s'effacent (réseaux sociaux) et se falsifient.
+  Une image affichée sur un site est souvent une copie réencodée : demande le fichier original.</footer>
+<script type="module" src="js/sidepanel.js"></script>
+</body>
+</html>
